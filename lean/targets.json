@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-221137-0ECC-MonkmanSirkerConfigurationalEntropySchurConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a parameter vector $c=(c_1,\\dots,c_M)\\in[0,1]^M$, let $X_1,\\dots,X_M$ be independent Bernoulli random variables with $\\Pr(X_i=1)=c_i$, and put $N_c=\\sum_{i=1}^M X_i$. Define\n$$\nS(c)=\\sum_{i=1}^M h(c_i),\\qquad\nS_N(c)=-\\sum_{k=0}^M \\Pr(N_c=k)\\log\\Pr(N_c=k),\\qquad\nS_c(c)=S(c)-S_N(c),\n$$\nwhere $h(p)=-p\\log p-(1-p)\\log(1-p)$. Define $S_c(d)$ by the same rule with parameters $d$. Show that for every finite dimension $M$, if $c$ majorizes $d$, then $S_c(c)\\le S_c(d)$.",
+          "title": "Monkman–Sirker conjecture on the Schur concavity of configurational entropy",
+          "value": "At a fixed sum of Bernoulli parameters, passing to a vector that is more evenly distributed in the majorization order can only increase the configurational entropy."
+        },
+        "zh": {
+          "statement": "给定参数向量 $c=(c_1,\\dots,c_M)\\in[0,1]^M$，令 $X_1,\\dots,X_M$ 为相互独立的伯努利随机变量，满足 $\\Pr(X_i=1)=c_i$，并记 $N_c=\\sum_{i=1}^M X_i$。定义\n$$\nS(c)=\\sum_{i=1}^M h(c_i),\\qquad\nS_N(c)=-\\sum_{k=0}^M \\Pr(N_c=k)\\log\\Pr(N_c=k),\\qquad\nS_c(c)=S(c)-S_N(c),\n$$\n其中 $h(p)=-p\\log p-(1-p)\\log(1-p)$。用参数向量 $d$ 同样定义 $S_c(d)$。证明在任意有限维数 $M$ 下，若 $c$ 优超 $d$，则 $S_c(c)\\le S_c(d)$。",
+          "title": "Monkman–Sirker 构型熵的 Schur 凹性猜想",
+          "value": "当伯努利参数的总和固定时，改用按优超关系分布更均匀的参数向量，构型熵不会减小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kyle Monkman",
+          "Jesko Sirker"
+        ],
+        "locator": "arXiv:2307.05820v1, §3.3, “A conjecture on the concavity of Sc”, p. 7, opening paragraph. The entropy definitions are in §3.1, Eqs. (15) and (17), and majorization is defined in §3.2, Eqs. (18)–(19).",
+        "path": "README.md",
+        "prior_credit": "Kyle Monkman and Jesko Sirker proposed the conjecture after examining dimensions two and three. The cited TrureTuring theorem proves it on the closed unit cube in every finite dimension.",
+        "revision": "54a28002072158d148ab3c1c8ccb39a186c4e12d",
+        "sha256": "74543e9b229d80b7d1ca5f706f40496de6801a88122b9ab0879e6939c4274124"
+      },
+      "state": "preparing",
+      "target_digest": "f01f31ffc03852fd329661a2871aec89d26ddad4f14d24d7e115e0f0f521f936"
+    }
+  }
 }
