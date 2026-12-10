@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M\\in\\mathbb{N}$ and $c,d\\in[0,1]^M$.",
+      "id": "domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (M : ℕ) (c d : Fin M → ℝ),\n    (∀ i, c i ∈ Set.Icc 0 1) →\n    (∀ i, d i ∈ Set.Icc 0 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a parameter vector $c=(c_1,\\dots,c_M)\\in[0,1]^M$, let $X_1,\\dots,X_M$ be independent Bernoulli random variables with $\\Pr(X_i=1)=c_i$, and put $N_c=\\sum_{i=1}^M X_i$.",
+      "id": "success-count",
+      "lean_fragment": "noncomputable def monkmanSirkerMass {M : ℕ} (c : Fin M → ℝ) (k : ℕ) : ℝ :=\n  ∑ A ∈ (Finset.univ.powerset.filter (fun A => A.card = k)),\n    (∏ i ∈ A, c i) * ∏ i ∈ Aᶜ, (1 - c i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS(c)=\\sum_{i=1}^M h(c_i),\\qquad\nS_N(c)=-\\sum_{k=0}^M \\Pr(N_c=k)\\log\\Pr(N_c=k),\\qquad\nS_c(c)=S(c)-S_N(c),\n$$\nwhere $h(p)=-p\\log p-(1-p)\\log(1-p)$.",
+      "id": "configurational-entropy",
+      "lean_fragment": "noncomputable def monkmanSirkerEntropy {M : ℕ} (c : Fin M → ℝ) : ℝ :=\n  (∑ i, Real.binEntropy (c i)) -\n    ∑ k ∈ Finset.range (M + 1), Real.negMulLog (monkmanSirkerMass c k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $c^\\downarrow$ and $d^\\downarrow$ for their nonincreasing rearrangements. The majorization condition is $\\sum_{i=1}^k c_i^\\downarrow\\ge\\sum_{i=1}^k d_i^\\downarrow$ for $1\\le k<M$, with equality of the full sums.",
+      "id": "majorization",
+      "lean_fragment": "noncomputable def monkmanSirkerDescending {M : ℕ} (c : Fin M → ℝ) : List ℝ :=\n  (List.ofFn c).mergeSort (fun a b => decide (b ≤ a))\n\ndef monkmanSirkerPrefixSum (xs : List ℝ) (k : ℕ) : ℝ :=\n  (xs.take k).sum\n\n/-- The parameter vector d is majorized by c. -/\ndef monkmanSirkerMoreMixed {M : ℕ} (d c : Fin M → ℝ) : Prop :=\n  (∀ k < M, monkmanSirkerPrefixSum (monkmanSirkerDescending d) k ≤\n    monkmanSirkerPrefixSum (monkmanSirkerDescending c) k) ∧\n  monkmanSirkerPrefixSum (monkmanSirkerDescending d) M =\n    monkmanSirkerPrefixSum (monkmanSirkerDescending c) M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use natural logarithms and the convention $0\\log 0=0$.",
+      "id": "zero-probability",
+      "lean_fragment": "noncomputable def monkmanSirkerEntropy {M : ℕ} (c : Fin M → ℝ) : ℝ :=\n  (∑ i, Real.binEntropy (c i)) -\n    ∑ k ∈ Finset.range (M + 1), Real.negMulLog (monkmanSirkerMass c k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every finite dimension $M$, if $c$ majorizes $d$, then $S_c(c)\\le S_c(d)$.",
+      "id": "schur-concavity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (M : ℕ) (c d : Fin M → ℝ),\n    (∀ i, c i ∈ Set.Icc 0 1) →\n    (∀ i, d i ∈ Set.Icc 0 1) →\n    monkmanSirkerMoreMixed d c →\n    monkmanSirkerEntropy c ≤ monkmanSirkerEntropy d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-54a28002072158d148ab3c1c8ccb39a186c4e12d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the conjecture on each finite closed unit cube using the Poisson-binomial mass and descending partial sums. A proof establishes the comparison for every pair related by majorization.",
+      "credit": "Kyle Monkman and Jesko Sirker proposed the conjecture in Section 3.3 of arXiv:2307.05820v1. The cited TrureTuring declaration supplies the prior formal proof.",
+      "motivation": "Configurational entropy measures the occupation entropy left after accounting for the total particle count. Schur concavity determines how it changes under equal-sum mixing of the Bernoulli parameters.",
+      "statement": "For a parameter vector $c=(c_1,\\dots,c_M)\\in[0,1]^M$, let $X_1,\\dots,X_M$ be independent Bernoulli random variables with $\\Pr(X_i=1)=c_i$, and put $N_c=\\sum_{i=1}^M X_i$. Define\n$$\nS(c)=\\sum_{i=1}^M h(c_i),\\qquad\nS_N(c)=-\\sum_{k=0}^M \\Pr(N_c=k)\\log\\Pr(N_c=k),\\qquad\nS_c(c)=S(c)-S_N(c),\n$$\nwhere $h(p)=-p\\log p-(1-p)\\log(1-p)$. Define $S_c(d)$ by the same rule with parameters $d$. Show that for every finite dimension $M$, if $c$ majorizes $d$, then $S_c(c)\\le S_c(d)$.",
+      "title": "Monkman–Sirker conjecture on the Schur concavity of configurational entropy"
+    },
+    "zh": {
+      "contribution": "冻结目标用泊松二项分布的概率质量和降序部分和表述任意有限维闭单位立方上的猜想。证明覆盖每对满足优超条件的参数向量。",
+      "credit": "Kyle Monkman 与 Jesko Sirker 在 arXiv:2307.05820v1 第 3.3 节提出猜想。所引的 TrureTuring 固定声明提供已有形式证明。",
+      "motivation": "构型熵是总占据熵减去粒子数熵所得的差。Schur 凹性刻画伯努利参数的总和固定时，按优超顺序改变参数分布对构型熵的影响。",
+      "statement": "给定参数向量 $c=(c_1,\\dots,c_M)\\in[0,1]^M$，令 $X_1,\\dots,X_M$ 为相互独立的伯努利随机变量，满足 $\\Pr(X_i=1)=c_i$，并记 $N_c=\\sum_{i=1}^M X_i$。定义\n$$\nS(c)=\\sum_{i=1}^M h(c_i),\\qquad\nS_N(c)=-\\sum_{k=0}^M \\Pr(N_c=k)\\log\\Pr(N_c=k),\\qquad\nS_c(c)=S(c)-S_N(c),\n$$\n其中 $h(p)=-p\\log p-(1-p)\\log(1-p)$。用参数向量 $d$ 同样定义 $S_c(d)$。证明在任意有限维数 $M$ 下，若 $c$ 优超 $d$，则 $S_c(c)\\le S_c(d)$。",
+      "title": "Monkman–Sirker 构型熵的 Schur 凹性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-221137-0ECC-MonkmanSirkerConfigurationalEntropySchurConcavity",
+  "review_scope": {
+    "boundary_cases": "Zero and one are allowed coordinates and zero probabilities use the continuous zero entropy term. The empty count has mass one at zero. Lean’s extra prefix at k=0 compares empty sums.",
+    "correspondence": {
+      "conclusion": "When c majorizes d, configurational entropy at c is at most configurational entropy at d.",
+      "correspondence": "The paper’s C prime is the target’s c, and C is d. The target sorts the coordinates before applying the two conditions and uses the same entropy function for each vector.",
+      "definitions": "The probability of k successes is the subset-product mass from equation (15). The target subtracts its Shannon entropy from the binary entropy sum in equation (17).",
+      "hypotheses": "The two vectors have the same dimension and their coordinates lie in the closed unit interval. Majorization uses equation (18) for equal totals and equation (19) for the descending proper prefixes.",
+      "reviewer": "site-review-73HCkTLSwmd5oo6uscVEAX96lmBRujKDpg_LvcUlCJU",
+      "scope": "The conjecture concerns Schur concavity in every finite dimension. The paper’s computations in dimensions two and three motivate that scope. Joint concavity and the protected-eigenvalue minimum have separate premises and conclusions.",
+      "source_statement": "Section 3.3 page 7 of arXiv:2307.05820v1 conjectures that the configurational entropy is Schur concave in the correlation eigenvalues."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the mass, entropy and majorization locally. The optional proof submission cites the separate fixed TrureTuring theorem.",
+    "domains": "Both parameter vectors have type Fin M → ℝ for natural M, and both have coordinatewise membership in Set.Icc 0 1.",
+    "nonvacuity": "Equal vectors satisfy the premise in any dimension. The pair c=(1,0) and d=(1/2,1/2) has equal sums and a strict proper-prefix comparison.",
+    "preparer": "site-publication-54a28002072158d148ab3c1c8ccb39a186c4e12d",
+    "reviewer": "site-review-73HCkTLSwmd5oo6uscVEAX96lmBRujKDpg_LvcUlCJU",
+    "source_sha256": "74543e9b229d80b7d1ca5f706f40496de6801a88122b9ab0879e6939c4274124",
+    "target_digest": "f01f31ffc03852fd329661a2871aec89d26ddad4f14d24d7e115e0f0f521f936"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kyle Monkman",
+      "Jesko Sirker"
+    ],
+    "locator": "arXiv:2307.05820v1, §3.3, “A conjecture on the concavity of Sc”, p. 7, opening paragraph. The entropy definitions are in §3.1, Eqs. (15) and (17), and majorization is defined in §3.2, Eqs. (18)–(19).",
+    "path": "README.md",
+    "prior_credit": "Kyle Monkman and Jesko Sirker proposed the conjecture after examining dimensions two and three. The cited TrureTuring theorem proves it on the closed unit cube in every finite dimension.",
+    "revision": "54a28002072158d148ab3c1c8ccb39a186c4e12d",
+    "sha256": "74543e9b229d80b7d1ca5f706f40496de6801a88122b9ab0879e6939c4274124"
+  },
+  "source_digest": "74543e9b229d80b7d1ca5f706f40496de6801a88122b9ab0879e6939c4274124",
+  "sources": {
+    "README.md": {
+      "sha256": "74543e9b229d80b7d1ca5f706f40496de6801a88122b9ab0879e6939c4274124"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The probability of exactly k successes for independent Bernoulli parameters c. -/\nnoncomputable def monkmanSirkerMass {M : ℕ} (c : Fin M → ℝ) (k : ℕ) : ℝ :=\n  ∑ A ∈ (Finset.univ.powerset.filter (fun A => A.card = k)),\n    (∏ i ∈ A, c i) * ∏ i ∈ Aᶜ, (1 - c i)\n\n/-- The sum of the binary entropies minus the entropy of the success count. -/\nnoncomputable def monkmanSirkerEntropy {M : ℕ} (c : Fin M → ℝ) : ℝ :=\n  (∑ i, Real.binEntropy (c i)) -\n    ∑ k ∈ Finset.range (M + 1), Real.negMulLog (monkmanSirkerMass c k)\n\nnoncomputable def monkmanSirkerDescending {M : ℕ} (c : Fin M → ℝ) : List ℝ :=\n  (List.ofFn c).mergeSort (fun a b => decide (b ≤ a))\n\ndef monkmanSirkerPrefixSum (xs : List ℝ) (k : ℕ) : ℝ :=\n  (xs.take k).sum\n\n/-- The parameter vector d is majorized by c. -/\ndef monkmanSirkerMoreMixed {M : ℕ} (d c : Fin M → ℝ) : Prop :=\n  (∀ k < M, monkmanSirkerPrefixSum (monkmanSirkerDescending d) k ≤\n    monkmanSirkerPrefixSum (monkmanSirkerDescending c) k) ∧\n  monkmanSirkerPrefixSum (monkmanSirkerDescending d) M =\n    monkmanSirkerPrefixSum (monkmanSirkerDescending c) M\n\n/-- Configurational entropy is Schur concave on every finite unit cube. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (M : ℕ) (c d : Fin M → ℝ),\n    (∀ i, c i ∈ Set.Icc 0 1) →\n    (∀ i, d i ∈ Set.Icc 0 1) →\n    monkmanSirkerMoreMixed d c →\n    monkmanSirkerEntropy c ≤ monkmanSirkerEntropy d\n",
+    "state": "preparing",
+    "target_digest": "f01f31ffc03852fd329661a2871aec89d26ddad4f14d24d7e115e0f0f521f936"
+  },
+  "target_id": "proposition"
+}

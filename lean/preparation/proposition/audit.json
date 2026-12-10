@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Parameters zero and one are permitted, as in the paper’s deterministic examples. The empty vector at M=0 gives an equality of zero entropies.",
+      "clause": "domain",
+      "conclusion": "These premises fix the domain for the single claimed entropy comparison, which applies whenever the source’s majorization relation also holds.",
+      "definitions": "A real function on Fin M records exactly M coordinates, and coordinatewise membership in Set.Icc 0 1 defines the closed unit cube.",
+      "dependencies": "The source parameter space comes from the diagonal occupation weights in equation (12) and the two length-M vectors in Section 3.2. The Lean encoding uses Fin and Set.Icc.",
+      "hypotheses": "Each vector has its own coordinatewise interval premise. Both vectors share the same dimension, as in the paper’s comparison of C prime and C.",
+      "nonvacuity": "For every M the constant one-half vector belongs to the cube and can be compared to itself under the majorization premise.",
+      "quantifiers": "The target binds each natural dimension M and both real coordinate functions c and d indexed by Fin M before imposing any hypothesis.",
+      "scope_and_credit": "The finite cube encodes the correlation eigenvalues in the authors’ conjecture. The zero-dimensional instance is a harmless empty-vector convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the empty success set contributes the product of failure weights, and at k=M the full set contributes the product of success weights. At M=0 the sole mass is one at k=0.",
+      "clause": "success-count",
+      "conclusion": "The mass is the probability of N_c equaling k because each admissible subset represents one disjoint outcome with exactly k successes.",
+      "definitions": "The product over A is the success weight and the complement product is the failure weight. Their product is the probability of the corresponding joint outcome by independence.",
+      "dependencies": "The subset index is the choice of occupied modes in equations (13)–(15), and equation (21) expresses the same count as a sum of Bernoulli variables.",
+      "hypotheses": "The statement assumes independent Bernoulli variables with success probability c_i. Coordinatewise cube membership makes each success and failure factor a valid probability.",
+      "nonvacuity": "In dimension one a parameter p gives the two masses 1−p and p. This checks that both subsets and the complement factors contribute as expected.",
+      "quantifiers": "For each dimension M, real parameter vector c in the cube and natural count k, the mass sums over all subsets with cardinality k.",
+      "scope_and_credit": "The finite mass definition expresses the paper’s Poisson-binomial law for the particle count. The same construction is used on the comparison vector d.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A probability of zero contributes zero under the continuous convention, and a probability of one contributes zero since log 1 is zero.",
+      "clause": "configurational-entropy",
+      "conclusion": "The subtraction is S minus S_N in the displayed order. This yields the paper’s configurational entropy function evaluated at either c or d.",
+      "definitions": "Real.binEntropy represents the binary entropy h of one parameter. Summing Real.negMulLog of the count masses gives the Shannon number entropy, which is subtracted from the sum of binary entropies.",
+      "dependencies": "Equation (17) supplies the coordinate entropy sum, and the following paragraph defines S_N and S_c using the mass from equation (15). Mathlib supplies the real entropy functions.",
+      "hypotheses": "The coordinates are Bernoulli probabilities and the count masses come from independent trials. The README fixes natural logarithms for both entropy terms.",
+      "nonvacuity": "For c=(1/2,1/2) the count masses are (1/4,1/2,1/4), giving configurational entropy one-half times log 2, as in equation (26).",
+      "quantifiers": "The same entropy definition is applied to each length-M parameter vector. The particle count ranges from zero through M, including both endpoints.",
+      "scope_and_credit": "This is the Shannon and von Neumann decomposition used by Monkman and Sirker for independent occupation parameters. The proof is credited separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At M=0 the proper-prefix premise is empty and the complete sums are both zero. At M=1 full-sum equality forces the two coordinates to agree.",
+      "clause": "majorization",
+      "conclusion": "The premise monkmanSirkerMoreMixed d c represents c majorizing d. Its first argument corresponds to C and its second argument corresponds to C prime in the paper.",
+      "definitions": "The comparator decide (b ≤ a) orders the list nonincreasingly, and xs.take k followed by sum computes the relevant descending prefix sum.",
+      "dependencies": "The sorted-order convention and the full and partial-sum conditions come from Section 3.2, equations (18) and (19). The target defines sorting and prefix sums locally.",
+      "hypotheses": "The less concentrated vector d has each proper descending prefix sum bounded above by the corresponding sum for c, and the full sums are equal.",
+      "nonvacuity": "Take c=(1,0) and d=(1/2,1/2). The full sums are both one, and the first sorted prefix of c is strictly larger than that of d.",
+      "quantifiers": "The manuscript compares every nonempty proper prefix with 1≤k<M and equates the full sums. Lean includes k=0 when M>0, which compares two empty sums.",
+      "scope_and_credit": "The target follows the direction of the majorization relation used by Monkman and Sirker. The coordinates are sorted inside the definition so their input order is arbitrary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When every coordinate is zero or one, the count law is a point mass and both entropies vanish. For M=0 the only count is zero with probability one.",
+      "clause": "zero-probability",
+      "conclusion": "The two entropy sums remain defined for all cube points and can be subtracted without introducing an extra positivity premise.",
+      "definitions": "Real.binEntropy and Real.negMulLog use the real natural logarithm. The product of zero with Real.log 0 evaluates to zero and agrees with the continuous endpoint value.",
+      "dependencies": "The natural logarithm appears as ln in the paper’s entropy formulas, and the zero entropy examples after equations (20) and (22) include endpoint parameters.",
+      "hypotheses": "A count probability can vanish even when the parameter vector is valid. The closed cube also permits deterministic Bernoulli coordinates at both endpoints.",
+      "nonvacuity": "The admissible vector c=(1,0) has a deterministic count of one and zero probabilities at both other counts, so the convention is used by an actual instance.",
+      "quantifiers": "The zero-term convention applies to every coordinate entropy and to each entropy term for counts from zero through M.",
+      "scope_and_credit": "The endpoint treatment implements the authors’ probability and entropy formulas on the closed domain, together with the manuscript’s explicit zero-term convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion includes endpoint coordinates, identical vectors and permutations. The empty-vector and one-coordinate instances give equality.",
+      "clause": "schur-concavity",
+      "conclusion": "Schur concavity requires the vector c that majorizes d to have configurational entropy at most that of d, giving the target’s non-strict inequality.",
+      "definitions": "The conclusion evaluates the same Poisson-binomial configurational entropy function at the two vectors related by descending-prefix majorization.",
+      "dependencies": "Section 3.3 page 7 states the conjecture with the definitions in Sections 3.1 and 3.2. The frozen target imports Mathlib. The pinned TrureTuring result supplies the candidate proof.",
+      "hypotheses": "The implication assumes coordinatewise cube membership for both vectors and that c majorizes d through equal full sums and ordered proper prefixes.",
+      "nonvacuity": "For c=(1,0) and d=(1/2,1/2) the majorization implication compares zero configurational entropy with one-half times log 2.",
+      "quantifiers": "The authors use dimensions two and three as evidence for their general conjecture. The target quantifies over every finite M and every admissible pair c,d.",
+      "scope_and_credit": "Kyle Monkman and Jesko Sirker proposed Schur concavity in arXiv:2307.05820v1. TrureTuring supplies the cited formal proof for this scope. Joint concavity and optimization over unequal vector sums are separate questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f7843ab4116e2ed9e539f87172f2fd2da8137c90dfda5b5de0524f599ad1b96f",
+  "repository": "lean4human/L4H-20261209-221137-0ECC-MonkmanSirkerConfigurationalEntropySchurConcavity",
+  "reviewer_operation": "site-review-73HCkTLSwmd5oo6uscVEAX96lmBRujKDpg_LvcUlCJU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening paragraph of Section 3.3 conjectures Schur concavity for the configurational entropy defined in Section 3.1. Equations (12)–(15), (17)–(19) and (21) supply the domain, probability mass, entropy and majorization. The frozen manuscript and Lean target include those definitions, both closed-cube membership premises, the equal-sum and proper-prefix conditions, the continuous zero convention and the correctly oriented comparison for every finite dimension. The small-dimensional examples motivate the general conjecture. The paper discusses joint concavity and separate optimization questions in Sections 3.3, 4.2.2 and 6.",
+  "source_digest": "74543e9b229d80b7d1ca5f706f40496de6801a88122b9ab0879e6939c4274124",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "当伯努利参数的总和固定时，改用按优超关系分布更均匀的参数向量，构型熵不会减小。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero and one are allowed coordinates and zero probabilities use the continuous zero entropy term. The empty count has mass one at zero. Lean’s extra prefix at k=0 compares empty sums.",
+        "correspondence": {
+          "conclusion": "When c majorizes d, configurational entropy at c is at most configurational entropy at d.",
+          "correspondence": "The paper’s C prime is the target’s c, and C is d. The target sorts the coordinates before applying the two conditions and uses the same entropy function for each vector.",
+          "definitions": "The probability of k successes is the subset-product mass from equation (15). The target subtracts its Shannon entropy from the binary entropy sum in equation (17).",
+          "hypotheses": "The two vectors have the same dimension and their coordinates lie in the closed unit interval. Majorization uses equation (18) for equal totals and equation (19) for the descending proper prefixes.",
+          "reviewer": "site-review-73HCkTLSwmd5oo6uscVEAX96lmBRujKDpg_LvcUlCJU",
+          "scope": "The conjecture concerns Schur concavity in every finite dimension. The paper’s computations in dimensions two and three motivate that scope. Joint concavity and the protected-eigenvalue minimum have separate premises and conclusions.",
+          "source_statement": "Section 3.3 page 7 of arXiv:2307.05820v1 conjectures that the configurational entropy is Schur concave in the correlation eigenvalues."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the mass, entropy and majorization locally. The optional proof submission cites the separate fixed TrureTuring theorem.",
+        "domains": "Both parameter vectors have type Fin M → ℝ for natural M, and both have coordinatewise membership in Set.Icc 0 1.",
+        "evidence": {
+          "audit_sha256": "e53a199eb854ee561fd37f8e0e94ed9ddc208e5a1e8c6370dcb814ded074b4f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f7843ab4116e2ed9e539f87172f2fd2da8137c90dfda5b5de0524f599ad1b96f"
+        },
+        "nonvacuity": "Equal vectors satisfy the premise in any dimension. The pair c=(1,0) and d=(1/2,1/2) has equal sums and a strict proper-prefix comparison.",
+        "preparer": "site-publication-54a28002072158d148ab3c1c8ccb39a186c4e12d",
+        "reviewer": "site-review-73HCkTLSwmd5oo6uscVEAX96lmBRujKDpg_LvcUlCJU",
+        "source_sha256": "74543e9b229d80b7d1ca5f706f40496de6801a88122b9ab0879e6939c4274124",
+        "target_digest": "f01f31ffc03852fd329661a2871aec89d26ddad4f14d24d7e115e0f0f521f936"
+      },
       "source": {
         "authors": [
           "Kyle Monkman",
@@ -35,7 +59,7 @@
         "revision": "54a28002072158d148ab3c1c8ccb39a186c4e12d",
         "sha256": "74543e9b229d80b7d1ca5f706f40496de6801a88122b9ab0879e6939c4274124"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f01f31ffc03852fd329661a2871aec89d26ddad4f14d24d7e115e0f0f521f936"
     }
   }
